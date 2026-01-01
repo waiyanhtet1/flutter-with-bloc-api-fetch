@@ -19,6 +19,12 @@ class _PostScreenState extends State<PostScreen> {
   }
 
   @override
+  void dispose() {
+    postBloc.close();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("Posts"), backgroundColor: Colors.amber),
@@ -57,7 +63,10 @@ class _PostScreenState extends State<PostScreen> {
               );
 
             case PostErrorState:
-              return Center(child: Text("Fail to get posts"));
+              final failState = state as PostErrorState;
+              return Center(
+                child: Text("Fail to get posts ${failState.errorMsg}"),
+              );
 
             default:
               return SizedBox();

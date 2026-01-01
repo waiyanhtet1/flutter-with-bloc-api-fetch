@@ -15,4 +15,8 @@ class PostSuccessState extends PostState {
   PostSuccessState({required this.posts});
 }
 
-class PostErrorState extends PostState {}
+class PostErrorState extends PostState {
+  final String errorMsg;
+
+  PostErrorState({required this.errorMsg});
+}
